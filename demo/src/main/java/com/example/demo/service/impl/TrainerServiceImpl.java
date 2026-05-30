@@ -17,10 +17,8 @@ import java.util.Optional;
 @Service
 public class TrainerServiceImpl implements TrainerService {
 
-    @Autowired
     private final TrainerRepository trainerRepository;
 
-    @Autowired
     private final ModelMapper modelMapper;
 
     public TrainerServiceImpl(TrainerRepository trainerRepository, ModelMapper modelMapper) {
@@ -30,8 +28,9 @@ public class TrainerServiceImpl implements TrainerService {
 
     @Override
     public TrainerDto find(int id) {
-        Optional<Trainer> trainer = trainerRepository.findById(id);
-        return modelMapper.map(trainer, TrainerDto.class);
+        return trainerRepository.findById(id)
+                .map(trainer -> modelMapper.map(trainer, TrainerDto.class))
+                .orElseThrow(() -> new RuntimeException("Trainer not found"));
     }
 
     @Override
@@ -51,6 +50,7 @@ public class TrainerServiceImpl implements TrainerService {
         trainer.setId(id);
         trainer.setName(name);
         trainer.setTrainerSpecialization(trainerSpecialization);
+        trainerRepository.save(trainer);
     }
 
     @Override

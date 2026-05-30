@@ -1,0 +1,5 @@
+**/target/
+**/*.class
+**/*.jar
+**/*.mv.db
+**/*.trace.db
