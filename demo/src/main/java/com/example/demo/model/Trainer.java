@@ -46,7 +46,7 @@ public class Trainer {
     }
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "trainerSpecialization", unique = true)
+    @Column(name = "trainerSpecialization")
     public TrainerSpecialization getTrainerSpecialization() {
         return trainerSpecialization;
     }

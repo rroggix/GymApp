@@ -69,7 +69,7 @@ public class AdminTrainerControllerImpl implements AdminTrainerController {
 
     @Override
     @GetMapping("/{id}/edit")
-    public String editForm(int id, Model model) {
+    public String editForm(@PathVariable int id, Model model) {
         var trainer = trainerServiceImpl.find(id);
         var viewModel = new TrainerEditViewModel(
                 createBaseViewModel("Edit trainer")
