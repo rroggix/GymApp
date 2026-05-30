@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="eng" class="h-100" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"/>
+<body class="d-flex flex-column h-100">
+<div th:replace="~{fragments/navbar}">Navbar</div>
+<main class="flex-shrink-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="jumbotron text-center rounded col-md-8 align-self-center pt-5">
+                <div class="justify-content-center">
+                    <h1>Add membership</h1>
+                </div>
+                <form th:action="@{/admin/membership/create}"
+                      th:method="post"
+                      th:object="${form}"
+                      class="m-md-auto w-50 pb-3">
+                    <div class="mb-3">
+                        <label class="form-label" for="user">User</label>
+                        <input th:field="*{user}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="user"/>
+                        <small th:if="${#fields.hasErrors('user')}"
+                               th:errors="*{user}"
+                               class="text-danger">Error message</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="membershipStatus">MembershipStatus</label>
+                        <input th:field="*{membershipStatus}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="membershipStatus"/>
+                        <small th:if="${#fields.hasErrors('membershipStatus')}"
+                               th:errors="*{membershipStatus}"
+                               class="text-danger">Error message</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="startDate">StartDate</label>
+                        <input th:field="*{startDate}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="startDate"/>
+                        <small th:if="${#fields.hasErrors('startDate')}"
+                               th:errors="*{startDate}"
+                               class="text-danger">Error message</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="endDate">EndDate</label>
+                        <input th:field="*{endDate}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="endDate"/>
+                        <small th:if="${#fields.hasErrors('endDate')}"
+                               th:errors="*{endDate}"
+                               class="text-danger">Error message</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="payment">Payment</label>
+                        <input th:field="*{payment}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="payment"/>
+                        <small th:if="${#fields.hasErrors('payment')}"
+                               th:errors="*{payment}"
+                               class="text-danger">Error message</small>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Create membership</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer}"/>
+</body>
+</html>

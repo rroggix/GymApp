@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="eng" class="h-100" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"/>
+<body class="d-flex flex-column h-100">
+<div th:replace="~{fragments/navbar}">Navbar</div>
+<main class="flex-shrink-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="jumbotron text-center rounded col-md-8 align-self-center pt-5">
+                <h2 class="text-center text-dark mt-5">Find by membership</h2>
+
+                <form th:action="@{/membership/list}"
+                      th:method="get"
+                      th:object="${form}"
+                      class="mb-3">
+                    <div class="input-group">
+                        <input type="text"
+                               th:field="*{searchTerm}"
+                               class="form-control"
+                               placeholder="Find by membership"/>
+                        <input type="hidden" th:field="*{page}" />
+                        <input type="hidden" th:field="*{size}" />
+                        <button class="btn btn-primary" type="submit">Find</button>
+                    </div>
+                </form>
+
+                <div th:if="${#lists.isEmpty(model.membership)}" class="alert alert-info">
+                    Membership not found
+                </div>
+
+                <div th:if="${not #lists.isEmpty(model.membership)}">
+                    <div th:each="membership : ${model.membership}"
+                         class="d-flex flex-column bg-text mb-3 p-3 border rounded">
+                        <h4 th:text="'User: ' + ${membership.user}">User</h4>
+                        <h4 th:text="'Status: ' + ${membership.membershipStatus}">Status</h4>
+                        <h4 th:text="'Start date: ' + ${membership.startDate}">Start date</h4>
+                        <h4 th:text="'End date: ' + ${membership.endDate}">End date</h4>
+                        <h4 th:text="'Payment: ' + ${membership.payment}">Payment</h4>
+                        <div class="mt-2">
+                            <a class="btn btn-secondary"
+                               th:href="@{/membership/{id}(id=${membership.id})}">More</a>
+                        </div>
+                    </div>
+
+                    <nav th:if="${model.totalPages > 1}" aria-label="Page navigation">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item"
+                                th:each="pageNumber : ${#numbers.sequence(1, model.totalPages)}"
+                                th:classappend="${pageNumber == form.page} ? 'active'">
+                                <a class="page-link"
+                                   th:href="@{/membership/list(page=${pageNumber}, size=${form.size}, searchTerm=${form.searchTerm})}"
+                                   th:text="${pageNumber}">1</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div class="mt-4">
+                    <a class="btn btn-success" th:href="@{/admin/membership/create}">Add membership</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer}"/>
+</body>
+</html>

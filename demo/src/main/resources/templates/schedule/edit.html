@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="eng" class="h-100" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"/>
+<body class="d-flex flex-column h-100">
+<div th:replace="~{fragments/navbar}">Navbar</div>
+<main class="flex-shrink-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <div class="jumbotron text-center rounded col-md-8 align-self-center pt-5">
+                <div class="justify-content-center">
+                    <h1>Edit schedule</h1>
+                </div>
+                <form th:action="@{/admin/schedule/{id}/edit(id=${form.id})}"
+                      th:method="post"
+                      th:object="${form}"
+                      class="m-md-auto w-50 pb-3">
+
+                    <input th:field="*{id}"
+                           type="hidden"
+                           class="form-control text-center"
+                           id="id"/>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="dateAndTime">DateAndTime</label>
+                        <input th:field="*{dateAndTime}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="dateAndTime"/>
+                        <small th:if="${#fields.hasErrors('dateAndTime')}"
+                               th:errors="*{dateAndTime}"
+                               class="text-danger">Error message</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="trainer">Trainer</label>
+                        <input th:field="*{trainer}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="trainer"/>
+                        <small th:if="${#fields.hasErrors('trainer')}"
+                               th:errors="*{trainer}"
+                               class="text-danger">Error message</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="workout">Workout</label>
+                        <input th:field="*{workout}"
+                               th:errorclass="is-invalid"
+                               type="text"
+                               class="form-control text-center"
+                               id="workout"/>
+                        <small th:if="${#fields.hasErrors('workout')}"
+                               th:errors="*{workout}"
+                               class="text-danger">Error message</small>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Edit schedule</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer}"/>
+</body>
+</html>

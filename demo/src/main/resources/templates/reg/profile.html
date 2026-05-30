@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head}"/>
+<body class="d-flex flex-column h-100">
+<div th:replace="~{fragments/navbar}">Navbar</div>
+<main class="flex-shrink-0">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-2"></div>
+      <main class="jumbotron text-center rounded col-md-12 align-self-center pt-5">
+        <h1>Profile</h1>
+        <div class="row bg-light rounded p-3">
+          <div class="col-md-12" th:object="${userSecurity}">
+            <h4 th:text="'Email: ' + *{email}"></h4>
+            <h4 th:text="'Login: ' + *{login}"></h4>
+            <h4 th:text="'Name: ' + *{name}"></h4>
+            <b>Roles: </b>
+            <span sec:authentication="principal.authorities"></span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/footer}"/>
+</body>
+</html>

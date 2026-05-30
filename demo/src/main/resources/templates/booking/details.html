@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="eng" class="h-100" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head}"/>
+<body class="d-flex flex-column h-100">
+<div th:replace="~{fragments/navbar}">Navbar</div>
+<main class="flex-shrink-0">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-2"></div>
+            <main class="jumbotron text-center rounded col-md-12 align-self-center pt-5">
+                <div class="justify-content-center">
+                    <h1>Information about booking</h1>
+                </div>
+                <div class="row bg-light rounded">
+                    <h4 th:text="'ID: ' + ${model.booking.id}"></h4>
+                    <h4 th:text="'User: ' + ${model.booking.user}"></h4>
+                    <h4 th:text="'Status: ' + ${model.booking.status}"></h4>
+                </div>
+            </main>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/footer}"/>
+</body>
+</html>
