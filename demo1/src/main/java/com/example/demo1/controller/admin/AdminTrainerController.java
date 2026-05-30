@@ -31,4 +31,7 @@ public interface AdminTrainerController extends AdminBaseController {
             BindingResult bindingResult,
             Model model
     );
+
+    @PostMapping("/{id}/delete")
+    String deleteTrainer(@PathVariable int id);
 }

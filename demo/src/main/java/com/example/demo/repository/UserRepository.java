@@ -18,4 +18,6 @@ public interface UserRepository {
     Optional<User> findByLogin(String login);
 
     long count();
+
+    void deleteById(int id);
 }

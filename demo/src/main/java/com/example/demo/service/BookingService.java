@@ -14,4 +14,6 @@ public interface BookingService {
     List<BookingDto> findAll();
 
     void edit(int id, int userId, BookingStatus bookingStatus);
+
+    void deleteById(int id);
 }

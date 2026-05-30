@@ -14,5 +14,7 @@ public interface TrainerService {
     List<TrainerDto> findAll();
 
     void edit(int id, String name, TrainerSpecialization trainerSpecialization);
+
+    void deleteById(int id);
 }
 

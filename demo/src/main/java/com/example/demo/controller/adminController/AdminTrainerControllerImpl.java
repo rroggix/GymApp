@@ -94,4 +94,11 @@ public class AdminTrainerControllerImpl implements AdminTrainerController {
         trainerServiceImpl.edit(form.id(), form.name(), TrainerSpecialization.valueOf(form.specialization()));
         return "redirect:/trainer/" + id;
     }
+
+    @Override
+    @PostMapping("/{id}/delete")
+    public String deleteTrainer(@PathVariable int id) {
+        trainerServiceImpl.deleteById(id);
+        return "redirect:/trainer";
+    }
 }

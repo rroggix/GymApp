@@ -22,7 +22,6 @@ public class Booking {
         this.user = user;
         this.bookingStatus = bookingStatus;
     }
-
     public Booking(){}
 
     @Id

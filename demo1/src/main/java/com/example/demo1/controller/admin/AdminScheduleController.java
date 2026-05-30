@@ -31,4 +31,7 @@ public interface AdminScheduleController extends AdminBaseController {
             BindingResult bindingResult,
             Model model
     );
+
+    @PostMapping("/{id}/delete")
+    String deleteSchedule(@PathVariable int id);
 }

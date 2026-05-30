@@ -33,4 +33,7 @@ public interface AdminUserController {
             BindingResult bindingResult,
             Model model
     );
+
+    @PostMapping("/{id}/delete")
+    String deleteUser(@PathVariable int id);
 }

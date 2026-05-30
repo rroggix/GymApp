@@ -31,4 +31,7 @@ public interface AdminBookingController extends AdminBaseController{
             BindingResult bindingResult,
             Model model
             );
+
+    @PostMapping("/{id}/delete")
+    String deleteBooking(@PathVariable int id);
 }

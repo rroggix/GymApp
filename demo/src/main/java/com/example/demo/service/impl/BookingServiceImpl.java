@@ -56,5 +56,10 @@ public class BookingServiceImpl implements BookingService {
         booking.setUser(user);
         booking.setBookingStatus(bookingStatus);
     }
+
+    @Override
+    public void deleteById(int id) {
+        bookingRepository.deleteById(id);
+    }
 }
 

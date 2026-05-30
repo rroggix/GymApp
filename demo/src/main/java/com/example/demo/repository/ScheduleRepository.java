@@ -12,4 +12,6 @@ public interface ScheduleRepository {
     Optional<Schedule> findById(int id);
     Schedule save(Schedule schedule);
     List<Schedule> findAll();
+
+    void deleteById(int id);
 }

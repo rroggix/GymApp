@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="h-100" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" class="h-100" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/head}"/>
 <body class="d-flex flex-column h-100">
 <div th:replace="~{fragments/navbar}">Navbar</div>
@@ -11,11 +11,16 @@
                 <div class="justify-content-center">
                     <h1>Information about schedule</h1>
                 </div>
-                <div class="row bg-light rounded">
+                <div class="row bg-light rounded p-3">
                     <h4 th:text="'ID: ' + ${model.schedule.id}"></h4>
-                    <h4 th:text="'Date and time: ' + ${model.schedule.dateAndTime}"></h4>
+                    <h4 th:text="'Date and time: ' + ${#temporals.format(model.schedule.dateAndTime, 'yyyy-MM-dd HH:mm')}"></h4>
                     <h4 th:text="'Trainer: ' + ${model.schedule.trainer}"></h4>
                     <h4 th:text="'Workout: ' + ${model.schedule.workout}"></h4>
+                </div>
+                <div class="mt-4">
+                    <form sec:authorize="isAuthenticated()" th:action="@{/schedule/{id}/signup(id=${model.schedule.id})}" th:method="post">
+                        <button type="submit" class="btn btn-primary btn-lg">Sign Up for this Session</button>
+                    </form>
                 </div>
             </main>
         </div>

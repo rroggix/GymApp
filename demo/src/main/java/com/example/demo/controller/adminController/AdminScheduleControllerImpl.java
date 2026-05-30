@@ -1,15 +1,12 @@
 package com.example.demo.controller.adminController;
 
 import com.example.demo.model.dto.UserDto;
-import com.example.demo.model.enums.BookingStatus;
 import com.example.demo.service.UserService;
 import com.example.demo.service.impl.ScheduleServiceImpl;
 import com.example.demo1.controller.admin.AdminScheduleController;
-import com.example.demo1.input.booking.BookingEditForm;
 import com.example.demo1.input.schedule.ScheduleCreateForm;
 import com.example.demo1.input.schedule.ScheduleEditForm;
 import com.example.demo1.viewModel.BaseViewModel;
-import com.example.demo1.viewModel.booking.BookingEditViewModel;
 import com.example.demo1.viewModel.schedule.ScheduleCreateViewModel;
 import com.example.demo1.viewModel.schedule.ScheduleEditViewModel;
 import jakarta.validation.Valid;
@@ -96,5 +93,12 @@ public class AdminScheduleControllerImpl implements AdminScheduleController {
 
         scheduleServiceImpl.edit(form.id(), form.dateAndTime(), Integer.parseInt(form.trainer()), Integer.parseInt(form.workout()));
         return "redirect:/schedule/" + id;
+    }
+
+    @Override
+    @PostMapping("/{id}/delete")
+    public String deleteSchedule(@PathVariable int id) {
+        scheduleServiceImpl.deleteById(id);
+        return "redirect:/schedule";
     }
 }

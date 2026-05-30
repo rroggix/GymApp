@@ -94,4 +94,11 @@ public class AdminBookingControllerImpl implements AdminBookingController {
         bookingServiceImpl.edit(form.id(), Integer.parseInt(form.user()), BookingStatus.valueOf(form.status()));
         return "redirect:/booking/" + id;
     }
+
+    @Override
+    @PostMapping("/{id}/delete")
+    public String deleteBooking(@PathVariable int id) {
+        bookingServiceImpl.deleteById(id);
+        return "redirect:/booking/list";
+    }
 }

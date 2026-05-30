@@ -16,4 +16,6 @@ public interface ScheduleService {
     List<ScheduleDto> findAll();
 
     void edit(int id, LocalDateTime dateAndTime, int trainerId, int workoutId);
+
+    void deleteById(int id);
 }

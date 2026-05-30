@@ -12,4 +12,6 @@ public interface TrainerRepository {
     Optional<Trainer> findById(int id);
     Trainer save(Trainer trainer);
     List<Trainer> findAll();
+
+    void deleteById(int id);
 }

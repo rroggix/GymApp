@@ -52,4 +52,9 @@ public class TrainerServiceImpl implements TrainerService {
         trainer.setName(name);
         trainer.setTrainerSpecialization(trainerSpecialization);
     }
+
+    @Override
+    public void deleteById(int id) {
+        trainerRepository.deleteById(id);
+    }
 }

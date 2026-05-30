@@ -65,4 +65,9 @@ public class ScheduleServiceImpl implements ScheduleService {
         schedule.setTrainer(trainer);
         schedule.setWorkout(workout);
     }
+
+    @Override
+    public void deleteById(int id) {
+        scheduleRepository.deleteById(id);
+    }
 }
